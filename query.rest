@@ -1,0 +1,34 @@
+### FAIL LOGIN
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+    "email": "p.castrec@aol.com",
+    "password": "sol@croup"
+}
+
+### SUCCESS LOGIN ADMIN
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+    "email": "admin@cda.local",
+    "password": "@dmin"
+}
+
+### SUCCESS LOGIN USER
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+    "email": "user@cda.local",
+    "password": "user"
+}
+
+### DELETE ORDER
+DELETE http://localhost:3000/business/orders/103
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZW1haWwiOiJhZG1pbkBjZGEubG9jYWwiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3OTYwMzY4MDYsImV4cCI6MTc5NjA0MDQwNn0.8SeOIQ1rvHHFVSV65iQ753H2pjtOmpe6uc5dbLRrHRY
+
+### DELETE USER OWNER
+DELETE http://localhost:3000/users/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZW1haWwiOiJhZG1pbkBjZGEubG9jYWwiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3OTYwNDU3MjcsImV4cCI6MTc5NjA0OTMyN30.6QNMsnff13moHkE26nZJCELUAlViN3uWp98d1E9w78U
