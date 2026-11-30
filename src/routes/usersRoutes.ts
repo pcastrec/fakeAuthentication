@@ -1,11 +1,20 @@
 import { Router, type Request, type Response } from "express";
-import { authMiddleware } from "../middlewares/authentication.js";
-import { requireRole } from "../middlewares/role.js";
 import { store } from "../data/store.js";
 
 export const userRouter = Router()
-
-userRouter.delete('/:id', [authMiddleware, requireRole('admin')], (req: Request, res: Response) => {
+/**
+ * CRUD (Create, Read, Update, Delete)
+ */
+userRouter.get('', (req: Request, res: Response) => {
+    res.status(200).json(store.users)
+})
+userRouter.get('/:id', (req: Request, res: Response) => {
+    //Retourne l'utilisateur avec l'id selectionner depuis le BDD
+})
+userRouter.post('', (req: Request, res: Response) => {
+    // Ajoute un utilisateur en BDD
+})
+userRouter.delete('/:id', (req: Request, res: Response) => {
     const userId = req.params.id
     const user = store.users.find(u => u.id === userId)
     if (!user) {
