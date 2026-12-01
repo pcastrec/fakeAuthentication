@@ -5,6 +5,7 @@ import { authMiddleware } from './middlewares/authentication.js'
 import { requireRole } from './middlewares/role.js'
 import { authRouter } from './routes/authentication.routes.js'
 import { orderRouter } from './routes/orders.routes.js'
+import { errorMiddleware } from './middlewares/errors.js'
 
 // Creation de l'instance de notre application express
 const app = express()
@@ -22,6 +23,8 @@ app.get('/', (req: Request, res: Response) => {
 app.use('/auth', authRouter)
 app.use('/users', [authMiddleware, requireRole('admin')], userRouter)
 app.use('/orders',[authMiddleware], orderRouter)
+
+app.use(errorMiddleware)
 
 // Demarrage le serveur HTTP et écouter sur le port 3000
 app.listen(env.port, () => console.log(`http://localhost:${env.port}`))

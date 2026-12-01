@@ -1,8 +1,13 @@
 import { store } from "../data/store.js";
-import type { Order } from "../types/authentication.js";
+import type { Order, OrderOptions } from "../types/types.js";
 
-export function findAllOrder(owner: string): Order[] {
-    return store.orders.filter(o => o.owner === owner)
+export function findAllOrder(owner: string, options: OrderOptions): Order[] {
+    return store.orders.filter(o => {
+        const owned = o.owner === owner
+        const matchMax = o.totalAmount <= options.max
+        const matchMin = o.totalAmount >= options.min
+        return owned && matchMin && matchMax
+    })
 }
 
 export function findOrderById(id: string, owner: string): Order | undefined {

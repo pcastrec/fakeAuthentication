@@ -1,5 +1,5 @@
 import { hashPassword } from "../services/authentication.js";
-import type { Order, User } from "../types/authentication.js";
+import type { Order, User } from "../types/types.js";
 
 export const store: { users: User[], orders: Order[] } = {
     users: [

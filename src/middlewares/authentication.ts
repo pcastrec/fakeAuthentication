@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 import jwt from 'jsonwebtoken'
 import { env } from "../env.js";
-import type { TokenPayload } from "../types/authentication.js";
+import type { TokenPayload } from "../types/types.js";
 
 export function authMiddleware(
     req: Request,

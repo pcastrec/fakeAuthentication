@@ -1,10 +1,13 @@
 import { Router, type Request, type Response } from "express";
 import { createOrder, findAllOrder, findOrderById, removeOrder } from "../services/orders.services.js";
+import type { OrderOptions } from "../types/types.js";
 
 export const orderRouter = Router()
 
 orderRouter.get('', (req: Request, res: Response) => {
-    const orders = findAllOrder(req.user?.sub!)
+    const { max = Infinity, min = 0 } = req.query
+    const options: OrderOptions = { max: Number(max), min: Number(min)}
+    const orders = findAllOrder(req.user?.sub!, options)
     res.status(200).json(orders)
 })
 

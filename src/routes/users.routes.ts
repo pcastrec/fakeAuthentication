@@ -1,5 +1,6 @@
 import { Router, type Request, type Response } from "express";
 import { create, findAll, findById, remove } from "../services/users.services.js";
+import { ForbiddenError } from "../types/errors.js";
 
 export const userRouter = Router()
 
@@ -26,7 +27,7 @@ userRouter.delete('/:id', (req: Request, res: Response) => {
     const id = String(req.params.id)
     const user = findById(id)
     if (!user) return res.sendStatus(404)
-    if (req.user?.sub === id) return res.sendStatus(400)
+    if (req.user?.sub === id) throw new ForbiddenError("Impossible de se supprimer")
     remove(id)
     res.status(200).json({ message: `Utilisateur ${id} supprime` })
 })

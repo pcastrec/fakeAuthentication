@@ -1,5 +1,5 @@
 import { store } from "../data/store.js";
-import type { User } from "../types/authentication.js";
+import type { User } from "../types/types.js";
 import { hashPassword } from "./authentication.js";
 
 export function findAll(): Partial<User>[] {

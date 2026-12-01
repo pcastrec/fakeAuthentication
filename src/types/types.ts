@@ -1,4 +1,5 @@
 export type Role = 'admin' | 'manager' | 'user'
+export type OrderStatus = 'pending' | 'paid'
 
 export interface User {
     id: string
@@ -18,7 +19,12 @@ export interface Order {
     owner: string
     reference: string
     totalAmount: number
-    status: "pending" | "paid"
+    status: OrderStatus
+}
+
+export interface OrderOptions {
+    max: number
+    min: number
 }
 
 declare global {

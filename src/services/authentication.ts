@@ -1,7 +1,7 @@
 import jwt from 'jsonwebtoken'
 import crypto from 'node:crypto'
 import { store } from '../data/store.js'
-import type { TokenPayload } from '../types/authentication.js'
+import type { TokenPayload } from '../types/types.js'
 import { env } from '../env.js'
 
 export function hashPassword(password: string): string {
