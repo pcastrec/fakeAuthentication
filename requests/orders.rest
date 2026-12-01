@@ -1,0 +1,18 @@
+GET http://localhost:3000/orders
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZW1haWwiOiJhZG1pbkBjZGEubG9jYWwiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3OTYxMjg0ODEsImV4cCI6MTc5NjEzMjA4MX0.RxBwiFRCIcn83WSP-NyPoPaMoDYCvikmOPLuruJT8Mc
+###
+GET http://localhost:3000/orders/104
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZW1haWwiOiJhZG1pbkBjZGEubG9jYWwiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3OTYxMjg0ODEsImV4cCI6MTc5NjEzMjA4MX0.RxBwiFRCIcn83WSP-NyPoPaMoDYCvikmOPLuruJT8Mc
+###
+POST http://localhost:3000/orders
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZW1haWwiOiJhZG1pbkBjZGEubG9jYWwiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3OTYxMjg0ODEsImV4cCI6MTc5NjEzMjA4MX0.RxBwiFRCIcn83WSP-NyPoPaMoDYCvikmOPLuruJT8Mc
+Content-Type: application/json
+
+{
+    "reference": "CMD-2026-004",
+    "totalAmount": 59.99
+}
+###
+DELETE http://localhost:3000/orders/104
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZW1haWwiOiJhZG1pbkBjZGEubG9jYWwiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3OTYxMjg0ODEsImV4cCI6MTc5NjEzMjA4MX0.RxBwiFRCIcn83WSP-NyPoPaMoDYCvikmOPLuruJT8Mc
+###
