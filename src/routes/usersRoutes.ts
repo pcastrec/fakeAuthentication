@@ -1,28 +1,32 @@
 import { Router, type Request, type Response } from "express";
-import { store } from "../data/store.js";
+import { create, findAll, findById, remove } from "../services/users.services.js";
 
 export const userRouter = Router()
-/**
- * CRUD (Create, Read, Update, Delete)
- */
+
 userRouter.get('', (req: Request, res: Response) => {
-    res.status(200).json(store.users)
+    const result = findAll()
+    res.status(200).json(result)
 })
+
 userRouter.get('/:id', (req: Request, res: Response) => {
-    //Retourne l'utilisateur avec l'id selectionner depuis le BDD
+    const { id } = req.params
+    const user = findById(String(id))
+    if (!user) return res.sendStatus(404)
+    res.status(200).json(user)
 })
+
 userRouter.post('', (req: Request, res: Response) => {
-    // Ajoute un utilisateur en BDD
+    const { email, password } = req.body
+    if (!email || !password) return res.sendStatus(400)
+    const user = create(email, password)
+    res.status(201).json(user)
 })
+
 userRouter.delete('/:id', (req: Request, res: Response) => {
-    const userId = req.params.id
-    const user = store.users.find(u => u.id === userId)
-    if (!user) {
-        return res.status(404).json({ error: "Utilisateur introuvable" })
-    }
-    if (req.user?.sub === userId) {
-        return res.status(400).json({ error: "Impossible de supprimer son propre compte" })
-    }
-    store.users = store.users.filter(u => u.id !== userId)
-    res.status(200).json({ message: `Utilisateur ${userId} supprime` })
+    const id = String(req.params.id)
+    const user = findById(id)
+    if (!user) return res.sendStatus(404)
+    if (req.user?.sub === id) return res.sendStatus(400)
+    remove(id)
+    res.status(200).json({ message: `Utilisateur ${id} supprime` })
 })

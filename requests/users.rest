@@ -1,0 +1,17 @@
+GET http://localhost:3000/users
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZW1haWwiOiJhZG1pbkBjZGEubG9jYWwiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3OTYxMTI0MDYsImV4cCI6MTc5NjExNjAwNn0.173lkC4qBroHOMCLVItTdm7dF94LSB84oPTk9_Ma3o4
+###
+GET http://localhost:3000/users/3
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZW1haWwiOiJhZG1pbkBjZGEubG9jYWwiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3OTYxMTI0MDYsImV4cCI6MTc5NjExNjAwNn0.173lkC4qBroHOMCLVItTdm7dF94LSB84oPTk9_Ma3o4
+###
+POST http://localhost:3000/users
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZW1haWwiOiJhZG1pbkBjZGEubG9jYWwiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3OTYxMTI0MDYsImV4cCI6MTc5NjExNjAwNn0.173lkC4qBroHOMCLVItTdm7dF94LSB84oPTk9_Ma3o4
+Content-Type: application/json
+
+{
+    "email": "p.castrec@solecroup.com",
+    "password": ":ok_hand:"
+}
+###
+DELETE http://localhost:3000/users/3
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZW1haWwiOiJhZG1pbkBjZGEubG9jYWwiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3OTYxMTI0MDYsImV4cCI6MTc5NjExNjAwNn0.173lkC4qBroHOMCLVItTdm7dF94LSB84oPTk9_Ma3o4

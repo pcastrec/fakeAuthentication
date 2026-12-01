@@ -1,0 +1,26 @@
+### FAIL LOGIN
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+    "email": "p.castrec@aol.com",
+    "password": "sol@croup"
+}
+
+### SUCCESS LOGIN ADMIN
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+    "email": "admin@cda.local",
+    "password": "@dmin"
+}
+
+### SUCCESS LOGIN USER
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+    "email": "user@cda.local",
+    "password": "user"
+}
