@@ -1,4 +1,4 @@
-export type DomainErrorCode = "NOT_FOUND" | "INVALID_CREDENTIALS" | "FORBIDDEN"
+export type DomainErrorCode = "NOT_FOUND" | "INVALID_CREDENTIALS" | "FORBIDDEN" | "FIELD_REQUIRED"
 
 export class DomainError extends Error {
 
@@ -32,5 +32,12 @@ export class CrendentialsError extends DomainError {
     constructor(message: string) {
         super("INVALID_CREDENTIALS", 400, message)
         this.name = "CredentialsError"
+    }
+}
+
+export class FieldRequireError extends DomainError {
+    constructor(message: string) {
+        super("FIELD_REQUIRED", 400, message)
+        this.name = "FieldRequireError"
     }
 }

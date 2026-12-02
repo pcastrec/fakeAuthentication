@@ -6,7 +6,8 @@ export function findAllOrder(owner: string, options: OrderOptions): Order[] {
         const owned = o.owner === owner
         const matchMax = o.totalAmount <= options.max
         const matchMin = o.totalAmount >= options.min
-        return owned && matchMin && matchMax
+        const matchStatus = o.status === options.status
+        return owned && matchMin && matchMax && matchStatus
     })
 }
 

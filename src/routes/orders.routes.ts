@@ -1,12 +1,21 @@
 import { Router, type Request, type Response } from "express";
 import { createOrder, findAllOrder, findOrderById, removeOrder } from "../services/orders.services.js";
-import type { OrderOptions } from "../types/types.js";
+import type { OrderOptions, OrderStatus } from "../types/types.js";
 
 export const orderRouter = Router()
 
 orderRouter.get('', (req: Request, res: Response) => {
-    const { max = Infinity, min = 0 } = req.query
-    const options: OrderOptions = { max: Number(max), min: Number(min)}
+    const { max = Infinity, min = 0, status } = req.query
+
+    if(status !== undefined && status !== "pending" && status !== "paid") {
+        return res.sendStatus(400)
+    }
+
+    const options: OrderOptions = {
+        max: Number(max),
+        min: Number(min),
+        status: status as OrderStatus | undefined
+    }
     const orders = findAllOrder(req.user?.sub!, options)
     res.status(200).json(orders)
 })

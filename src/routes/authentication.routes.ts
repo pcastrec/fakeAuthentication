@@ -1,16 +1,17 @@
 import { Router, type Request, type Response } from "express";
 import { loginUser } from "../services/authentication.js";
+import { CrendentialsError, FieldRequireError } from "../types/errors.js";
 
 export const authRouter = Router()
 
 authRouter.post('/login', (req: Request, res: Response) => {
     const { email, password } = req.body
     if (!email || !password) {
-        return res.status(400).json({ error: "Email et mot de passe requis" })
+        throw new FieldRequireError("Email et mot de passe requis")
     }
     const token = loginUser(email, password)
     if (!token) {
-        return res.status(401).json({ error: "Invalide credentials" })
+        throw new CrendentialsError("Token invalide")
     }
     res.status(200).json({
         token,

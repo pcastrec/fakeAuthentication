@@ -23,6 +23,7 @@ export interface Order {
 }
 
 export interface OrderOptions {
+    status?: OrderStatus | undefined
     max: number
     min: number
 }
